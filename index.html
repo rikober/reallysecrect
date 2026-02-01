@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💛 Sevgililer Günü</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Background Music -->
+    <audio id="dungeonMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-mysterious-bass-pulse-2298.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="gardenMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-sleepy-cat-135.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Scroll Button (Sol Üst) -->
+    <button id="scrollBtn" class="scroll-btn hidden" onclick="toggleScroll()">📜 Parşömen</button>
+
+    <!-- Scroll Modal -->
+    <div id="scrollModal" class="scroll-modal hidden">
+        <div class="scroll-content">
+            <button class="close-scroll" onclick="toggleScroll()">✕</button>
+            <div class="scroll-paper">
+                <p>"Bazı renkler konuşmadan çok şey anlatır.</p>
+                <p>Senle ben buluşunca ortaya çıkan cümbüş gibi.</p>
+                <p>Bir zamanlar bu cümbüş seçilip verilen bir renk gibi elime çok yakışmıştı,</p>
+                <p>ama onun yeri kulağında bir başkaydı.</p>
+                <br>
+                <p>Rüzgarla uçuştu, yanışınla büzüştü</p>
+                <p>ama anılarımda saklı kaldı.</p>
+                <br>
+                <p>Şimdi onu arıyorsan,</p>
+                <p>kalbimin anahtarıyla dön bir bak.</p>
+                <p>Satın alamazsın ama yetişip büyüdüğü yere bak.</p>
+                <br>
+                <p>Güneşle aynı dili konuşan</p>
+                <p>ama ismini söylemeyen şeyi</p>
+                <p>yerinden al."</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 1: Dungeon Room -->
+    <div id="scene1" class="scene dungeon-scene active">
+        <div class="dungeon-room">
+            <div class="torch left"></div>
+            <div class="torch right"></div>
+            <div id="chest" class="chest" onclick="openChest()">
+                <div class="chest-lid"></div>
+                <div class="chest-body"></div>
+            </div>
+            <div id="key" class="key hidden">🔑</div>
+            <div class="dungeon-floor"></div>
+        </div>
+        <div id="door" class="door locked" onclick="tryOpenDoor()">
+            <div class="door-frame">
+                <div class="door-panel">
+                    <div class="door-handle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 2: Garden -->
+    <div id="scene2" class="scene garden-scene">
+        <div class="sky">
+            <div class="sun"></div>
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+        </div>
+        <div class="garden-ground">
+            <!-- Decorative background flowers -->
+            <div class="bg-flowers">
+                <span class="bg-flower" style="left: 5%; bottom: 20%;">🌿</span>
+                <span class="bg-flower" style="left: 15%; bottom: 15%;">🌱</span>
+                <span class="bg-flower" style="left: 25%; bottom: 25%;">🌿</span>
+                <span class="bg-flower" style="right: 5%; bottom: 18%;">🌱</span>
+                <span class="bg-flower" style="right: 15%; bottom: 22%;">🌿</span>
+                <span class="bg-flower" style="right: 25%; bottom: 12%;">🌱</span>
+            </div>
+            <div class="flower-container">
+                <div class="flower pink-flower" onclick="pickFlower('pink')">
+                    <div class="flower-stem"></div>
+                    <div class="flower-head">🌸</div>
+                </div>
+                <div class="flower blue-flower" onclick="pickFlower('blue')">
+                    <div class="flower-stem"></div>
+                    <div class="flower-head">🌷</div>
+                </div>
+                <div class="flower yellow-flower" onclick="pickFlower('yellow')">
+                    <div class="flower-stem"></div>
+                    <div class="flower-head">🌼</div>
+                </div>
+            </div>
+            <div class="grass"></div>
+        </div>
+    </div>
+
+    <!-- Scene 3: Final Scene -->
+    <div id="scene3" class="scene final-scene">
+        <div class="final-content">
+            <div class="photos-container">
+                <div class="photo-frame photo-left">
+                    <div class="photo-placeholder">
+                        <img src="photo1.jpg" alt="Sevgilim">
+                    </div>
+                    <div class="yellow-flowers-decoration">
+                        <span>🌼</span><span>🌼</span><span>🌼</span>
+                    </div>
+                </div>
+                <div class="photo-frame photo-right">
+                    <div class="photo-placeholder">
+                        <img src="photo2.jpg" alt="Çiçekler">
+                    </div>
+                    <div class="yellow-flowers-decoration">
+                        <span>🌼</span><span>🌼</span><span>🌼</span>
+                    </div>
+                </div>
+            </div>
+            <h1 id="finalMessage" class="final-message"></h1>
+            <button id="replayBtn" class="replay-btn hidden" onclick="restartGame()">Tekrar Oyna 💛</button>
+        </div>
+        <div class="floating-petals">
+            <span class="petal">🌼</span>
+            <span class="petal">🌼</span>
+            <span class="petal">🌼</span>
+            <span class="petal">🌼</span>
+            <span class="petal">🌼</span>
+        </div>
+    </div>
+
+    <!-- Click to Start Overlay -->
+    <div id="startOverlay" class="start-overlay">
+        <div class="start-content">
+            <h2>💛</h2>
+            <p>Başlamak için tıkla</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
