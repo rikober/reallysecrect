@@ -79,8 +79,18 @@ function openChest() {
     // Show key after chest opens
     setTimeout(() => {
         elements.key.classList.remove('hidden');
-        // Show scroll button
+        
+        // Show scroll button and open modal automatically
         elements.scrollBtn.classList.remove('hidden');
+        
+        // Open the scroll modal automatically
+        setTimeout(() => {
+            const modal = elements.scrollModal;
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('visible');
+            }, 10);
+        }, 500); // 500ms delay after key appears
         
         // Auto-collect key after a moment
         setTimeout(() => {
